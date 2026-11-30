@@ -3,9 +3,9 @@
 :root{
   --paper:#F5F2EA; --sheet:#FFFEFA; --shade:#EBE6D9; --ink:#16140F; --ink-soft:#5A554A; --rule:#CFC8B6;
   --sun:#FFC62B; --sun-soft:#FFEFBD; --leaf:#0E5F47; --leaf-soft:#DCEDE3;
-  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
-  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:"Bricolage Grotesque","Rubik","Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans","IBM Plex Sans Arabic","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -16,7 +16,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 h1,h2,h3,p,ul,ol{margin:0}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.03;text-wrap:balance}
 a{color:inherit}
-.skip{position:absolute;left:12px;top:-100px;z-index:10;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip{position:absolute;inset-inline-start:12px;top:-100px;z-index:10;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
 
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:18px}
-.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em;text-decoration:none}
+.logo{display:inline-flex;direction:ltr;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em;text-decoration:none}
 .logo svg{width:20px;height:24px;flex:none}
 .links{display:flex;gap:26px;font-size:15.5px;font-weight:500}
 .links a{text-decoration:none}
@@ -35,6 +35,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .top-right{display:flex;align-items:center;gap:12px}
 .lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
 .lang a{display:inline-block;border:0;background:transparent;padding:7px 10px;font-family:var(--mono);font-size:13px;text-decoration:none;line-height:1.55}
+/* the Arabic link never falls back to a monospace face: before the web font arrives a monospace Arabic fallback stretches every letter */
+.lang a[lang="ar"]{font-family:"IBM Plex Sans Arabic","Helvetica Neue",Arial,sans-serif}
 .lang a:focus-visible,.seg3 button:focus-visible{outline-offset:-3px}
 .lang a.on:focus-visible,.seg3 button.on:focus-visible{outline-color:var(--sun)}
 .lang a.on{background:var(--ink);color:var(--paper)}
@@ -68,8 +70,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .ph-who span{font-size:13px;color:var(--ink-soft)}
 .chat{display:flex;flex-direction:column;gap:9px;padding:14px;min-height:340px}
 .b{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45}
-.b.my{align-self:flex-start;background:var(--shade);border-bottom-left-radius:4px}
-.b.ow{align-self:flex-end;background:var(--leaf);color:var(--sheet);border-bottom-right-radius:4px}
+.b.my{align-self:flex-start;background:var(--shade);border-end-start-radius:4px}
+.b.ow{align-self:flex-end;background:var(--leaf);color:var(--sheet);border-end-end-radius:4px}
 .ok{border:1.5px solid var(--ink);border-radius:12px;background:var(--sun-soft);padding:12px;display:flex;flex-direction:column;gap:8px}
 .oklab{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.09em}
 .oktx{font-size:15px;line-height:1.45}
@@ -85,8 +87,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .proof{background:var(--sheet);border-block:1.5px solid var(--ink)}
 .proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .fact{padding:24px 22px;display:flex;flex-direction:column;gap:6px}
-.fact+.fact{border-left:1.5px dashed var(--rule)}
-.fact:first-child{padding-left:0}
+.fact+.fact{border-inline-start:1.5px dashed var(--rule)}
+.fact:first-child{padding-inline-start:0}
 .fact b{font-family:var(--display);font-size:1.18rem;line-height:1.15}
 .fact span{font-size:15px;color:var(--ink-soft)}
 
@@ -108,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .chip{border:1.5px solid var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;background:transparent}
 .chip.on{background:var(--leaf);border-color:var(--leaf);color:var(--sheet)}
 .meter{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
-.meter i{display:block;height:100%;background:var(--sun);border-right:1.5px solid var(--ink);transition:width .25s}
+.meter i{display:block;height:100%;background:var(--sun);border-inline-end:1.5px solid var(--ink);transition:width .25s}
 .iv .know{color:var(--ink)}
 
 .night{background:var(--sun);border-block:1.5px solid var(--ink);padding-block:88px}
@@ -154,6 +156,41 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tag{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:6px;border:1.5px solid var(--ink);white-space:nowrap}
 .tag.ready{background:var(--leaf);border-color:var(--leaf);color:var(--sheet)}
 
+/* What Myto does: Foodies proof lines and tap-open examples */
+.course{display:inline-block;margin-top:22px;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.3;background:var(--sun);padding:3px 10px;border-radius:6px}
+.carte h3+.course{margin-top:8px}
+.fp{grid-column:1/-1;display:flex;gap:9px;align-items:baseline;font-size:14.5px;font-weight:600;color:var(--leaf)}
+.fp::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--leaf);transform:translateY(-1px)}
+.fp.soon{color:var(--ink-soft);font-weight:500}
+.fp.soon::before{background:transparent;border:1.5px solid var(--leaf)}
+.fp:empty{display:none}
+.dish details.how{grid-column:1/-1;border:0;padding:0;margin-top:6px}
+.how summary{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:500;font-size:13px;line-height:1.4;padding:5px 11px;border:1.5px solid var(--ink);border-radius:8px;background:var(--sheet)}
+.how summary:hover{background:var(--sun-soft)}
+.how[open] summary{background:var(--sun)}
+.how p{margin:0;color:inherit;max-width:none}
+.ex-box{margin-top:12px;padding:16px;background:var(--paper);border:1.5px dashed var(--rule);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.ex-l{align-self:flex-start;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.ticket{background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px;font-family:var(--mono);font-size:13.5px;line-height:1.6;max-width:360px;box-shadow:3px 3px 0 var(--shade)}
+.how .tk-h{font-weight:500;border-bottom:1.5px dashed var(--rule);padding-bottom:6px;margin-bottom:6px}
+.how .tk-w{font-family:var(--body);font-size:15.5px;line-height:1.7;background:var(--sun-soft);border-inline-start:4px solid var(--sun);padding:6px 10px;margin:8px 0;text-align:start}
+.how .nw{white-space:nowrap}
+.how .tk-f{border-top:1.5px dashed var(--rule);padding-top:6px;margin-top:6px}
+.how .ex-tr{font-weight:600}
+.how .ex-cap{font-size:14px;color:var(--ink-soft)}
+.tline{list-style:none;margin:0;padding:0}
+.tline li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1.5px dashed var(--rule)}
+.tline li:last-child{border-bottom:0}
+.tline time{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px;text-align:center;background:var(--sheet)}
+.tline li.you time{background:var(--sun)}
+.tline li.you span{font-weight:600}
+.exchat{display:flex;flex-direction:column;gap:8px}
+.how .bub{max-width:86%;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--sheet);font-size:15px;line-height:1.45}
+.bub b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+.bub.in{align-self:flex-start;border-end-start-radius:4px}
+.how .bub.out{align-self:flex-end;background:var(--leaf-soft);border-end-end-radius:4px}
+@media (max-width:560px){.ex-box{padding:12px}.how .bub{max-width:94%}}
+
 .boss-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:44px;align-items:start}
 .promises{display:flex;flex-direction:column;gap:18px}
 .pr{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:4px}
@@ -164,8 +201,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .arow{display:flex;flex-direction:column;gap:7px}
 .arow .lb{font-weight:600;font-size:15.5px}
 .seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--sheet)}
-.seg3 button{border:0;border-left:1.5px solid var(--ink);background:transparent;padding:9px 6px;font-size:13.5px;font-weight:500;line-height:1.25}
-.seg3 button:first-child{border-left:0}
+.seg3 button{border:0;border-inline-start:1.5px solid var(--ink);background:transparent;padding:9px 6px;font-size:13.5px;font-weight:500;line-height:1.25}
+.seg3 button:first-child{border-inline-start:0}
 .seg3 button.on{background:var(--ink);color:var(--paper)}
 .say{padding:14px;background:var(--sun-soft);border:1.5px dashed var(--ink);border-radius:10px;font-weight:500}
 
@@ -200,12 +237,17 @@ details p{margin-top:10px;color:var(--ink-soft);max-width:44em}
 footer{border-top:1.5px solid var(--ink);padding-block:30px 40px}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 
+/* Between tablet and small-laptop widths the top bar cannot hold the section links, three language links and the button
+   on one line: the button goes first, because the same button sits in the hero right under the bar. */
+@media (max-width:1079px){
+  .top .btn{display:none}
+}
 @media (max-width:900px){
   .links{display:none}
   .hero-in{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:18px 56px}
   .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fact{padding:20px 18px}
-  .fact:nth-child(odd){padding-left:0;border-left:0}
+  .fact:nth-child(odd){padding-inline-start:0;border-inline-start:0}
   .fact:nth-child(n+3){border-top:1.5px dashed var(--rule)}
   .steps,.night-grid,.cartes,.boss-grid,.pilot-grid{grid-template-columns:minmax(0,1fr)}
   .steps{gap:34px}
@@ -216,12 +258,43 @@ footer{border-top:1.5px solid var(--ink);padding-block:30px 40px}
   body{font-size:16.5px}
   .top .btn{display:none}
   .proof-grid{grid-template-columns:minmax(0,1fr)}
-  .fact,.fact:first-child{padding:16px 0;border-left:0}
-  .fact+.fact{border-top:1.5px dashed var(--rule);border-left:0}
+  .fact,.fact:first-child{padding:16px 0;border-inline-start:0}
+  .fact+.fact{border-top:1.5px dashed var(--rule);border-inline-start:0}
   .door{padding:48px 14px 14px;border-radius:200px 200px 16px 16px}
   .fields{grid-template-columns:minmax(0,1fr)}
   .carte{padding:20px 18px}
   .form,.auto,.clock{padding:18px}
   .ev{grid-template-columns:50px minmax(0,1fr);padding:13px 14px}
 }
+/* Arabic, right to left. The Latin brand fonts stay first in the headline and text stacks so "Myto", digits and Latin words
+   keep the brand look; Arabic letters fall through to Rubik (headlines) and IBM Plex Sans Arabic (text).
+   Small text labels are the exception: they use --label, Arabic font first, because the space of the monospace label font
+   is far too wide between Arabic words. --label ends in sans-serif, never monospace: a monospace Arabic fallback stretches
+   every letter while the web font is still loading. Displays made of digits only keep the monospace stack.
+   Arabic script takes no capitals and no letter-spacing (both break the joined letters) and needs taller lines. */
+html[lang="ar"]{--label:"IBM Plex Sans Arabic","Instrument Sans","Helvetica Neue",Arial,sans-serif}
+html[lang="ar"] body{line-height:1.75}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.3}
+html[lang="ar"] .hero h1{font-size:clamp(2.5rem,5.4vw,4.1rem);line-height:1.28}
+html[lang="ar"] .mono,html[lang="ar"] .oklab,html[lang="ar"] .st,html[lang="ar"] .tag,html[lang="ar"] .carte h3{font-family:var(--label);letter-spacing:0;text-transform:none}
+html[lang="ar"] .caps{text-transform:none;letter-spacing:0;font-weight:500}
+html[lang="ar"] .mono{font-size:13.5px}
+html[lang="ar"] .oklab{font-size:13px;font-weight:500}
+html[lang="ar"] .st,html[lang="ar"] .tag{font-size:13px}
+html[lang="ar"] .carte h3{font-size:14.5px;font-weight:600}
+html[lang="ar"] .ev .tm{font-family:var(--mono);font-size:15px}
+html[lang="ar"] .ph-top .mono{font-family:var(--mono);font-size:13px}
+html[lang="ar"] .b,html[lang="ar"] .oktx{line-height:1.65}
+html[lang="ar"] .btn{line-height:1.4}
+html[lang="ar"] .fact b,html[lang="ar"] .dish .nm,html[lang="ar"] .pr b,html[lang="ar"] summary{line-height:1.45}
+html[lang="ar"] .seg3 button,html[lang="ar"] .counts span,html[lang="ar"] .ph-who{line-height:1.45}
+html[lang="ar"] input[type=tel]{text-align:right}
+html[lang="ar"] .how summary,html[lang="ar"] .ex-l,html[lang="ar"] .ticket,html[lang="ar"] .bub b{font-family:var(--label);letter-spacing:0;text-transform:none}
+html[lang="ar"] .how summary{font-size:13.5px}
+html[lang="ar"] .ex-l{font-size:13px}
+html[lang="ar"] .bub b{font-size:12.5px}
+html[lang="ar"] .ticket{font-size:14px;line-height:1.75}
+html[lang="ar"] .tline time{font-family:var(--mono)}
+html[lang="ar"] .how .bub{line-height:1.65}
+html[lang="ar"] .course{line-height:1.45}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
